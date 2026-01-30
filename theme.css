@@ -1,0 +1,272 @@
+/* Part A Obsidian Theme */
+
+:root {
+  --grid-size: 24px;
+  --grid-bold-size: calc(var(--grid-size) * 4);
+  --grid-line-thin: rgba(255, 255, 255, 0.02);
+  --grid-line-bold: rgba(255, 255, 255, 0.04);
+  --grid-line-thin-light: rgba(0, 0, 0, 0.03);
+  --grid-line-bold-light: rgba(0, 0, 0, 0.055);
+
+  --parta-gold: #c9a255;
+  --parta-gold-strong: #e3c070;
+  --parta-gold-dim: #a7833d;
+
+  --parta-shadow-1: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --parta-shadow-2: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.theme-dark {
+  --accent-h: 38;
+  --accent-s: 60%;
+  --accent-l: 56%;
+
+  --background-primary: #1c1d20;
+  --background-secondary: #15161a;
+  --background-modifier-border: #2b2d33;
+  --background-modifier-form-field: #1a1b1f;
+  --background-modifier-hover: #23252b;
+
+  --text-normal: #e7e2d6;
+  --text-muted: #b7ae9a;
+  --text-faint: #8f866f;
+
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hover: hsl(var(--accent-h), 70%, 62%);
+
+  --titlebar-background: #121317;
+  --titlebar-background-focused: #17181c;
+}
+
+.theme-light {
+  --accent-h: 38;
+  --accent-s: 60%;
+  --accent-l: 32%;
+
+  --background-primary: #efeae0;
+  --background-secondary: #e1dacb;
+  --background-modifier-border: #c2b7a3;
+  --background-modifier-form-field: #e9e1d3;
+  --background-modifier-hover: #dbd2c1;
+
+  --text-normal: #1f1a13;
+  --text-muted: #4a4235;
+  --text-faint: #6b5f4e;
+
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hover: hsl(var(--accent-h), 55%, 32%);
+
+  --titlebar-background: #ddd4c4;
+  --titlebar-background-focused: #e6ddcc;
+}
+
+body {
+  letter-spacing: 0.1px;
+}
+
+/* Grid background for editor and reading views */
+.markdown-preview-view,
+.markdown-source-view .cm-scroller {
+  background-image:
+    linear-gradient(to right,
+      var(--grid-line-thin) 1px, transparent 1px),
+    linear-gradient(to bottom,
+      var(--grid-line-thin) 1px, transparent 1px),
+    linear-gradient(to right,
+      var(--grid-line-bold) 1px, transparent 1px),
+    linear-gradient(to bottom,
+      var(--grid-line-bold) 1px, transparent 1px);
+  background-size:
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size),
+    var(--grid-bold-size) var(--grid-bold-size),
+    var(--grid-bold-size) var(--grid-bold-size);
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-attachment: scroll;
+}
+
+.theme-light .markdown-preview-view,
+.theme-light .markdown-source-view .cm-scroller {
+  background-image:
+    linear-gradient(to right,
+      var(--grid-line-thin-light) 1px, transparent 1px),
+    linear-gradient(to bottom,
+      var(--grid-line-thin-light) 1px, transparent 1px),
+    linear-gradient(to right,
+      var(--grid-line-bold-light) 1px, transparent 1px),
+    linear-gradient(to bottom,
+      var(--grid-line-bold-light) 1px, transparent 1px);
+}
+
+/* Ensure grid is visible (avoid layered backgrounds) */
+.markdown-preview-view,
+.markdown-source-view .cm-scroller {
+  background-color: transparent;
+}
+
+/* Add a soft vignette to the editor area */
+.markdown-preview-view,
+.markdown-source-view {
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.25);
+}
+
+/* Headings (no boxed bar) */
+.markdown-preview-view h1,
+.markdown-source-view .cm-header-1 {
+  color: var(--parta-gold-strong);
+  text-align: left;
+  padding: 10px 0;
+  margin: 22px 0 16px;
+  letter-spacing: 1.5px;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.markdown-preview-view h2,
+.markdown-source-view .cm-header-2 {
+  color: var(--text-normal);
+  font-style: italic;
+  letter-spacing: 0.6px;
+  margin-top: 16px;
+  line-height: 1.2;
+  background: none;
+  box-shadow: none;
+}
+
+.markdown-preview-view h3,
+.markdown-source-view .cm-header-3 {
+  color: var(--parta-gold);
+  line-height: 1.25;
+}
+
+/* Live Preview headings: centered, no boxed bar */
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-header-1),
+.markdown-source-view .cm-line.HyperMD-header-1 {
+  margin: 22px 0 16px;
+  padding: 8px 0;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-header-2),
+.markdown-source-view .cm-line.HyperMD-header-2 {
+  text-align: left;
+  margin-top: 16px;
+  line-height: 1.2;
+  color: var(--text-normal);
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-header-2) .cm-header-2,
+.markdown-source-view .cm-line.HyperMD-header-2 .cm-header-2 {
+  color: var(--text-normal);
+}
+
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-header-3),
+.markdown-source-view .cm-line.HyperMD-header-3 {
+  line-height: 1.25;
+}
+
+.markdown-source-view.mod-cm6 .cm-line .cm-formatting-header,
+.markdown-source-view .cm-line .cm-formatting-header {
+  display: inline;
+  color: inherit;
+  margin-right: 6px;
+}
+
+/* Lists and task items */
+.markdown-preview-view ul > li::marker,
+.markdown-preview-view ol > li::marker {
+  color: var(--parta-gold);
+}
+
+.markdown-source-view .cm-formatting-list,
+.markdown-source-view .cm-list-1,
+.markdown-source-view .cm-list-2,
+.markdown-source-view .cm-list-3 {
+  color: var(--parta-gold);
+}
+
+/* Task list checkboxes should be neutral for readability */
+.markdown-preview-view input[type="checkbox"],
+.markdown-source-view input[type="checkbox"] {
+  accent-color: #8b8f97;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+/* Task list bullets/markers should not be gold */
+.markdown-preview-view .task-list-item::marker {
+  color: var(--text-muted);
+}
+
+.markdown-source-view .task-list-item .cm-formatting-task {
+  color: var(--text-muted);
+}
+
+/* Task text should match normal body color */
+.markdown-preview-view .task-list-item,
+.markdown-source-view .task-list-item {
+  color: var(--text-normal);
+}
+
+/* Links and highlights */
+a,
+.markdown-preview-view a,
+.markdown-source-view .cm-link,
+.markdown-source-view .cm-url {
+  color: var(--parta-gold-strong);
+}
+
+a:hover,
+.markdown-preview-view a:hover,
+.markdown-source-view .cm-link:hover {
+  color: var(--parta-gold);
+}
+
+.markdown-preview-view mark {
+  background-color: rgba(201, 162, 85, 0.25);
+  color: inherit;
+}
+
+/* Callouts and blockquotes */
+.callout,
+.markdown-preview-view blockquote {
+  border-left: 3px solid var(--parta-gold);
+  background: rgba(201, 162, 85, 0.08);
+  box-shadow: var(--parta-shadow-2);
+}
+
+/* UI accents */
+.workspace-tab-header.is-active,
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  color: var(--parta-gold-strong);
+}
+
+.workspace-tab-header.is-active {
+  border-bottom: 2px solid var(--parta-gold);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(201, 162, 85, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(201, 162, 85, 0.55);
+}
+
+/* Minor UI polish */
+.mod-root .workspace-leaf {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.theme-light .markdown-preview-view,
+.theme-light .markdown-source-view {
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.08);
+}
